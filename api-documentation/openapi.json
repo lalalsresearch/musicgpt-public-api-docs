@@ -922,10 +922,6 @@
                     "type": "string",
                     "description": "Voice ID for voice conversion after generation."
                   },
-                  "persona_id": {
-                    "type": "string",
-                    "description": "A ready persona to sing the remix. Mutually exclusive with `voice_id`."
-                  },
                   "generate_album_cover": {
                     "type": "boolean",
                     "default": true,

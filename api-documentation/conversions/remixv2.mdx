@@ -113,7 +113,6 @@ Use the [Remix V2 Endpoint Explorer](/api-documentation/endpoint/remixv2) to tes
 | `ai_influence`          | `Float`   | Optional | -       | **Experimental.** How much the AI changes the input audio, from `0` to `1`. |
 | `uniqueness`            | `Float`   | Optional | -       | **Experimental.** How distinctive the remix is, from `0` to `1`.            |
 | `voice_id`              | `String`  | Optional | -       | Voice ID for voice conversion after generation.                             |
-| `persona_id`            | `String`  | Optional | -       | A ready persona to sing the remix. Can't be combined with `voice_id`.       |
 | `generate_album_cover`  | `Boolean` | Optional | `true`  | If `true`, generate an album cover for the generated audio.                 |
 | `lyrics_timestamps`     | `Boolean` | Optional | `true`  | If `true`, generate lyric timestamps for the output track.                  |
 | `webhook_url`           | `String`  | Optional | -       | Callback URL for the async response.                                        |
@@ -225,8 +224,8 @@ print(response.json())
 * **400 Bad Request** (`BAD_REQUEST`): The `upload_id` is malformed, or the upload isn't complete.
 * **402 Payment Required** (`INSUFFICIENT_CREDITS`): Your credit balance is insufficient.
 * **404 Not Found** (`RESOURCE_NOT_FOUND`): The upload or conversion doesn't exist, or doesn't belong to you.
-* **409 Conflict**: An `Idempotency-Key` was reused with a different body, or the `persona_id` is still being prepared.
-* **422 Unprocessable Entity** (`UNPROCESSABLE_CONTENT`): You sent both or neither audio input, the `upload_id` is a zip archive, the audio is over 80 MB or 6 minutes, or you combined `persona_id` with `voice_id`.
+* **409 Conflict**: An `Idempotency-Key` was reused with a different body.
+* **422 Unprocessable Entity** (`UNPROCESSABLE_CONTENT`): You sent both or neither audio input, the `upload_id` is a zip archive, or the audio is over 80 MB or 6 minutes.
 * **500 Internal Server Error** (`INTERNAL_SERVER_ERROR`): An error occurred during processing or task queueing.
 
 See [Handling Errors](/api-documentation/utilities/error) for the error response format and all error codes.
