@@ -136,7 +136,7 @@ With an `Idempotency-Key`, repeating a request with the same key and body return
 
 If a request times out or returns `success: false` with `"Request pending reconciliation"`, it's still pending. Retry with the **same key and body**. You won't be charged twice.
 
-If you get `409 Conflict`, the request failed or the body changed. Retry with a **new key**.
+`409 Conflict` means the body changed or the original request failed. It doesn't cancel a request that's still running, so retry with the original key and body. Use a new key only if the original failed or you want a separate remix. A new key starts and bills a new remix.
 
 ---
 
@@ -192,7 +192,8 @@ payload = {
     "webhook_url": "https://example.com/my-webhook",
 }
 
-# Or remix an earlier conversion instead of an upload:
+# Or remix an earlier conversion instead of an upload (send only one source):
+# del payload["upload_id"]
 # payload["musicai_task_id"] = "<TASK_ID>"
 # payload["musicai_conversion_id"] = "<CONVERSION_ID>"
 
@@ -232,7 +233,7 @@ print(response.json())
 * **400 Bad Request** (`BAD_REQUEST`): The `upload_id` is malformed, or the upload isn't complete.
 * **402 Payment Required** (`INSUFFICIENT_CREDITS`): Your credit balance is insufficient.
 * **404 Not Found** (`RESOURCE_NOT_FOUND`): The upload or conversion doesn't exist, or doesn't belong to you.
-* **409 Conflict**: The `Idempotency-Key` was reused with a different body, or the request it named already failed. Retry with a new key. See [Retries](#retries).
+* **409 Conflict** (`CONFLICT`): The `Idempotency-Key` was reused with a different body, or the request it named already failed. A `409` doesn't cancel a request that is still running. Retry with the original key and body to recover it. Use a new key only if the original explicitly failed. See [Retries](#retries).
 * **422 Unprocessable Entity** (`UNPROCESSABLE_CONTENT`): The audio input is missing or invalid, the audio is over 80 MB or 6 minutes, or the `Idempotency-Key` is malformed.
 * **500 Internal Server Error** (`INTERNAL_SERVER_ERROR`): An error occurred during processing or task queueing.
 

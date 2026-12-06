@@ -7,7 +7,7 @@ description: Upload an audio file once, then reuse it in Remix V2 with an upload
 **Audio Upload** lets you send an audio file to MusicGPT once, then reuse it by reference. You upload the file directly to storage, and you get back an `upload_id` that you pass to [Remix V2](/api-documentation/conversions/remixv2).
 
 <Info>
-  You need an `upload_id` to use **Remix V2**. [Remix V1](/api-documentation/conversions/remix) still takes `audio_file` or `audio_url` directly.
+  To remix newly uploaded audio with **Remix V2**, you need an `upload_id`. Remix V2 can also remix your own Music AI creations without an upload. [Remix V1](/api-documentation/conversions/remix) still takes `audio_file` or `audio_url` directly.
 </Info>
 
 ---
