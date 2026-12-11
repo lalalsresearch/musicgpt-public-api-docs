@@ -1041,7 +1041,7 @@
             }
           },
           "409": {
-            "description": "Conflict. The `Idempotency-Key` was reused with a different request body. To send the new body, use a new key. To recover the original remix, resend the original body with the original key.",
+            "description": "Conflict. Check `message` to tell the two cases apart. `Idempotency-Key conflicts with request`: the key was reused with a different body. Resend the original body with the original key to recover the existing remix, or use a new key to send the new body. `The previous request failed; use a new Idempotency-Key`: the original remix failed. Retry with a new key.",
             "content": {
               "application/json": {
                 "schema": {
@@ -1060,7 +1060,7 @@
                 },
                 "example": {
                   "success": false,
-                  "error_code": "CONFLICT",
+                  "error_code": "HTTP_ERROR",
                   "message": ""
                 }
               }
