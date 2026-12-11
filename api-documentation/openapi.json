@@ -1040,6 +1040,32 @@
               }
             }
           },
+          "409": {
+            "description": "Conflict. The `Idempotency-Key` was reused with a different request body. To send the new body, use a new key. To recover the original remix, resend the original body with the original key.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean"
+                    },
+                    "error_code": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "example": {
+                  "success": false,
+                  "error_code": "CONFLICT",
+                  "message": ""
+                }
+              }
+            }
+          },
           "422": {
             "description": "Unprocessable Entity",
             "content": {
