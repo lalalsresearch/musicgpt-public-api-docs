@@ -21,7 +21,7 @@ openapi: 'POST /v2/Remix'
   </div>
 </div>
 
-Remix audio using a prompt and optional lyrics. **Remix V2** takes its input audio **by reference** instead of as a file upload, so you can use bigger files and chain one generation into the next.
+**Remix V2** takes its input audio **by reference** instead of as a file upload, so you can use bigger files and chain one generation into the next.
 
 <Info>
   Remix V2 has the same features and pricing as [Remix V1](/api-documentation/conversions/remix). It also supports longer audio: **6 minutes** (up to 80 MB), compared with 4 minutes in Remix V1.
@@ -76,7 +76,7 @@ See [Audio Upload](/api-documentation/upload/audioupload) for the full walkthrou
 
 ### Option 2: Remix a Music AI creation
 
-Remix one of your own completed generations by passing its `task_id` as `musicai_task_id` and its `conversion_id_1` or `conversion_id_2` as `musicai_conversion_id`. This gives you the highest-quality remix output.
+Remix one of your own completed generations by passing its `task_id` as `musicai_task_id` and its `conversion_id_1` or `conversion_id_2` as `musicai_conversion_id`. 
 
 - Send both fields together. Both must belong to a completed generation you own.
 - Send at least one of `prompt` or `lyrics`.
