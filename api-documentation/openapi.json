@@ -629,7 +629,7 @@
                     "enum": [
                       "REMIX"
                     ],
-                    "description": "Optional. Set to `REMIX` if you plan to use the file with Remix. For any other feature, leave this field out."
+                    "description": "Optional. `REMIX` is the only accepted value. Set it if you plan to use the file with Remix V2. When you complete the upload, the file is then also checked against the Remix limits of 80 MB and 6 minutes, so a file over the limits fails there instead of at Remix V2. For any other use, leave this field out."
                   }
                 },
                 "required": [
