@@ -200,5 +200,11 @@
     "label": "API Key",
     "href": "https://musicgpt.com/api-dashboard"
   }
-}
+},
+  "redirects": [
+    {
+      "source": "/api-documentation/conversions/extraction-free-stems-guide",
+      "destination": "/api-documentation/conversions/extraction#stem-presets"
+    }
+  ]
 }
