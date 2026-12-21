@@ -91,7 +91,7 @@ Visit the [TextToSpeech Endpoint Explorer](/api-documentation/endpoint/TextToSpe
 
 | Parameter      | Type    | Required | Description                                      |
 |----------------|---------|----------|--------------------------------------------------|
-| `text`         | String  | Yes      | The text content to convert to speech. Maximum **2,000 characters**. Longer text returns a `422` error. Can include [expression tags](#expression-tags). |
+| `text`         | String  | Yes      | The text content to convert to speech. Maximum **2,000 characters**, counted after leading and trailing whitespace is trimmed. Longer text returns a `422` error. Can include [expression tags](#expression-tags). |
 | `voice_id`     | String  | Optional      | Voice ID of the artist. Visit [Get Voices by Name](/api-documentation/endpoint/searchVoices) to get voice_id.   |
 | `sample_audio_url`  | String  | Optional       | URL of Voice you want.   |
 | `sample_upload_id`  | String  | Optional       | A completed `upload_id` from the [Audio Upload](/api-documentation/upload/audioupload) flow (`POST /api/public/v2/upload_audio`) to use as the sample audio. Takes priority over `sample_audio_url`. |
