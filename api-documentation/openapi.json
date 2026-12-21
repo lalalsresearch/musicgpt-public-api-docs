@@ -1805,18 +1805,60 @@
   "content": {
     "application/json": {
       "schema": {
-        "type": "object",
-        "properties": {
-          "success": {
-            "type": "boolean"
+        "oneOf": [
+          {
+            "title": "Error",
+            "type": "object",
+            "properties": {
+              "success": {
+                "type": "boolean"
+              },
+              "error_code": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              }
+            }
           },
-          "error_code": {
-            "type": "string"
-          },
-          "message": {
-            "type": "string"
+          {
+            "title": "Validation error",
+            "type": "object",
+            "properties": {
+              "detail": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string"
+                    },
+                    "loc": {
+                      "type": "array",
+                      "items": {
+                        "oneOf": [
+                          { "type": "string" },
+                          { "type": "integer" }
+                        ]
+                      }
+                    },
+                    "msg": {
+                      "type": "string"
+                    },
+                    "input": {},
+                    "ctx": {
+                      "type": "object",
+                      "additionalProperties": true
+                    },
+                    "url": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
           }
-        }
+        ]
       },
       "example": {
         "success": false,

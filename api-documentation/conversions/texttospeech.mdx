@@ -185,7 +185,8 @@ Once audio is ready, your webhook will receive:
 ## Error Codes
 
 - **402 Payment Required** (`INSUFFICIENT_CREDITS`): Not enough credits to process the request.
-- **422 Unprocessable Entity** (`UNPROCESSABLE_CONTENT`): Invalid or missing fields, or `text` is longer than 2,000 characters.
+- **422 Unprocessable Entity** (`UNPROCESSABLE_CONTENT`): Invalid or missing fields.
+- **422 Unprocessable Entity** (`string_too_long`): `text` is longer than 2,000 characters. See the example below.
 - **500 Internal Server Error** (`INTERNAL_SERVER_ERROR`): Server-side failure during processing.
 
 If your `text` is longer than 2,000 characters, the request fails with a `422` response like this one. Shorten the text, or split it across several requests.
