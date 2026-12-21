@@ -1713,8 +1713,7 @@
               },
               "voice_id": {
                 "type": "string",
-                "description": "Voice model ID",
-                "example": "e1cb7380-e3db-433a-b186-a996d7545986"
+                "description": "Voice model ID"
               },
               "gender": {
                 "type": "string",

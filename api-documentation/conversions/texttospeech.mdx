@@ -1,5 +1,6 @@
 ---
 title: 'Text To Speech'
+description: 'Convert text into realistic speech. Supports up to 2,000 characters per request.'
 openapi: 'POST /v1/TextToSpeech'
 ---
 
@@ -7,19 +8,23 @@ openapi: 'POST /v1/TextToSpeech'
   <div className="mg-wave" aria-hidden="true"><span /><span /><span /><span /><span /><span /><span /><span /><span /><span /><span /><span /><span /><span /><span /><span /><span /><span /><span /><span /><span /><span /><span /><span /><span /><span /><span /><span /><span /><span /><span /><span /><span /><span /><span /><span /><span /><span /><span /><span /></div>
   <div className="mg-hero-badges mg-badges-left">
     <span className="mg-pro-badge">Upgraded</span>
-    <span className="mg-free-chip"><Icon icon="gift" iconType="solid" /> 10 free per day in January</span>
+    <span className="mg-free-chip"><Icon icon="gift" iconType="solid" /> 50 free per day in January</span>
   </div>
   <p className="mg-pro-card-title">Our highest-quality voices <span className="mg-gradient-text">yet</span></p>
   <p className="mg-pro-card-text">Text to Speech now sounds more human than ever. Add <a href="#expression-tags">expression tags</a> like <code>[angry]</code> or <code>[slow voice]</code> to your <code>text</code> to direct how each line is delivered, with up to 2,000 characters per request.</p>
   <div className="mg-highlight-box">
     <Icon icon="gift" iconType="solid" color="#16a34a" />
-    <span>Your first <strong>10 requests each day are free</strong> from January 1 to January 31, 2027</span>
+    <span>Your first <strong>50 requests each day are free</strong> from January 1 to January 31, 2027, for up to <strong>1,000 characters</strong> per request</span>
   </div>
   <div className="mg-pro-card-actions">
     <a href="#sample-output" className="mg-btn mg-btn-primary">Give it a listen →</a>
     <a href="https://musicgpt.com/api-dashboard" className="mg-btn mg-btn-ghost">Get your API Key</a>
   </div>
 </div>
+
+<Note>
+  The free offer covers requests of up to 1,000 characters. If your `text` is longer than 1,000 characters, you're charged at the standard rate on the [Pricing](/api-documentation/index/pricing) page.
+</Note>
 
 Convert any given text into realistic speech using your chosen voice and gender.
 
@@ -86,7 +91,7 @@ Visit the [TextToSpeech Endpoint Explorer](/api-documentation/endpoint/TextToSpe
 
 | Parameter      | Type    | Required | Description                                      |
 |----------------|---------|----------|--------------------------------------------------|
-| `text`         | String  | Yes      | The text content to convert to speech. Maximum **2,000 characters**. Can include [expression tags](#expression-tags). |
+| `text`         | String  | Yes      | The text content to convert to speech. Maximum **2,000 characters**. Longer text returns a `422` error. Can include [expression tags](#expression-tags). |
 | `voice_id`     | String  | Optional      | Voice ID of the artist. Visit [Get Voices by Name](/api-documentation/endpoint/searchVoices) to get voice_id.   |
 | `sample_audio_url`  | String  | Optional       | URL of Voice you want.   |
 | `sample_upload_id`  | String  | Optional       | A completed `upload_id` from the [Audio Upload](/api-documentation/upload/audioupload) flow (`POST /api/public/v2/upload_audio`) to use as the sample audio. Takes priority over `sample_audio_url`. |
@@ -180,8 +185,29 @@ Once audio is ready, your webhook will receive:
 ## Error Codes
 
 - **402 Payment Required** (`INSUFFICIENT_CREDITS`): Not enough credits to process the request.
-- **422 Unprocessable Entity** (`UNPROCESSABLE_CONTENT`): Invalid or missing fields.
+- **422 Unprocessable Entity** (`UNPROCESSABLE_CONTENT`): Invalid or missing fields, or `text` is longer than 2,000 characters.
 - **500 Internal Server Error** (`INTERNAL_SERVER_ERROR`): Server-side failure during processing.
+
+If your `text` is longer than 2,000 characters, the request fails with a `422` response like this one. Shorten the text, or split it across several requests.
+
+```json 422 text too long
+{
+  "detail": [
+    {
+      "type": "string_too_long",
+      "loc": ["body", "text"],
+      "msg": "String should have at most 2000 characters",
+      "input": "Once upon a time, in a city made of sound...",
+      "ctx": {
+        "max_length": 2000
+      },
+      "url": "https://errors.pydantic.dev/2.14/v/string_too_long"
+    }
+  ]
+}
+```
+
+The `input` field echoes the full `text` you sent. It's shortened here.
 
 See [Handling Errors](/api-documentation/utilities/error) for the error response format and all error codes.
 

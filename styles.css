@@ -88,6 +88,59 @@
   color: var(--mg-text);
 }
 
+/* Space between the hero badges and the main headline */
+.mg-hero-badges + .mg-hero-title {
+  margin-top: 18px;
+}
+
+/* Second big headline in a hero, below the pills */
+.mg-hero-title-free {
+  margin: 32px 0 0;
+}
+
+/* Hero bottom row: copy on the left half, call to action on the right half */
+.mg-hero-panel {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 16px 28px;
+  margin-top: 20px;
+  text-align: left;
+}
+
+.mg-hero-panel-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 6px;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--mg-text);
+}
+
+.mg-hero-panel-text {
+  margin: 0;
+  font-size: 0.86rem;
+  line-height: 1.6;
+  color: var(--mg-text-muted);
+}
+
+.mg-hero-panel-btn {
+  justify-self: center;
+  white-space: nowrap;
+}
+
+@media (max-width: 640px) {
+  .mg-hero-panel {
+    grid-template-columns: 1fr;
+  }
+
+  .mg-hero-panel-btn {
+    justify-self: stretch;
+    justify-content: center;
+  }
+}
+
 .mg-hero-sub {
   font-size: 1.05rem;
   font-weight: 600;
@@ -721,6 +774,12 @@
 
 .mg-mini-banner-link:hover {
   text-decoration: underline;
+}
+
+/* Chip that sits at the start of a line of text, so the text follows on the same line */
+.mg-free-chip-inline {
+  margin-right: 8px;
+  vertical-align: middle;
 }
 
 /* ---------- Promo card details ---------- */
