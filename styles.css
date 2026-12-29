@@ -1,50 +1,59 @@
 
 
 :root {
-  --mg-green: #16a34a;
-  --mg-green-bright: #22c55e;
-  --mg-green-soft: rgba(22, 163, 74, 0.07);
-  --mg-green-border: rgba(22, 163, 74, 0.35);
+  /* Brand accent. Light mode uses the darker variant so text and fills pass 4.5:1 on white. */
+  --mg-brand: #c51a73;
+  --mg-brand-soft: rgba(197, 26, 115, 0.06);
+  --mg-brand-border: rgba(197, 26, 115, 0.3);
   --mg-card-bg: #ffffff;
   --mg-card-border: #e5e7eb;
-  --mg-text: #111827;
-  --mg-text-muted: #6b7280;
+  --mg-inset-border: #e5e7eb;
+  --mg-text: #0a0c0d;
+  --mg-text-muted: #5c6066;
   --mg-shadow: 0 1px 2px rgba(0, 0, 0, 0.05), 0 8px 24px rgba(0, 0, 0, 0.06);
   --mg-shadow-hover: 0 4px 12px rgba(0, 0, 0, 0.08), 0 16px 40px rgba(0, 0, 0, 0.12);
-  /* Text-safe greens (>= 4.5:1 on the card background) and accent fills */
-  --mg-green-text: #15803d;
-  --mg-accent: #15803d;
+  --mg-brand-text: #c51a73;
+  --mg-accent: #c51a73;
   --mg-on-accent: #ffffff;
-  --mg-teal: #0f766e;
-  --mg-sky: #0369a1;
-  --mg-badge-shadow: 0 4px 14px rgba(21, 128, 61, 0.28);
+  /* Logo gradient: decorative only (headline word, badge, wave, stat values). */
+  --mg-gradient: linear-gradient(90deg, #a100cc, #c51a73 50%, #c24e00);
+  --mg-gradient-fill: linear-gradient(90deg, #c51a73, #c24e00);
+  --mg-badge-shadow: 0 4px 14px rgba(197, 26, 115, 0.28);
 }
 
 .dark {
-  --mg-green: #22c55e;
-  --mg-green-soft: rgba(34, 197, 94, 0.08);
-  --mg-green-border: rgba(34, 197, 94, 0.4);
-  --mg-card-bg: #17191e;
-  --mg-card-border: rgba(255, 255, 255, 0.1);
-  --mg-text: #f3f4f6;
-  --mg-text-muted: #9ca3af;
+  --mg-brand: #ff2c9b;
+  --mg-brand-soft: rgba(255, 44, 155, 0.1);
+  --mg-brand-border: rgba(255, 44, 155, 0.4);
+  --mg-card-bg: #1d1f20;
+  --mg-card-border: #262626;
+  /* Edges of pills and buttons that sit inside a card need more contrast than #262626 gives. */
+  --mg-inset-border: rgba(255, 255, 255, 0.14);
+  --mg-text: #ffffff;
+  --mg-text-muted: #a3a6ab;
   --mg-shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 8px 24px rgba(0, 0, 0, 0.35);
   --mg-shadow-hover: 0 4px 12px rgba(0, 0, 0, 0.5), 0 16px 40px rgba(0, 0, 0, 0.45);
-  --mg-green-text: #4ade80;
-  --mg-accent: #22c55e;
-  --mg-on-accent: #052e16;
-  --mg-teal: #2dd4bf;
-  --mg-sky: #38bdf8;
-  --mg-badge-shadow: 0 4px 14px rgba(34, 197, 94, 0.18);
+  --mg-brand-text: #ff6db8;
+  --mg-accent: #ff2c9b;
+  --mg-on-accent: #0a0c0d;
+  --mg-gradient: linear-gradient(90deg, #c800ff, #ff2c9b 50%, #ff7b00);
+  --mg-gradient-fill: linear-gradient(90deg, #ff2c9b, #ff7b00);
+  --mg-badge-shadow: 0 4px 14px rgba(255, 44, 155, 0.18);
+}
+
+/* Mintlify's own cards and dividers in dark mode, to match the product UI */
+.dark .card {
+  background-color: #1d1f20;
+  border-color: #262626;
 }
 
 /* ---------- Hero banner ---------- */
 
 .mg-hero {
   position: relative;
-  border: 1px solid var(--mg-green-border);
+  border: 1px solid var(--mg-brand-border);
   background:
-    radial-gradient(ellipse 80% 60% at 50% -10%, var(--mg-green-soft), transparent),
+    radial-gradient(ellipse 80% 60% at 50% -10%, var(--mg-brand-soft), transparent),
     var(--mg-card-bg);
   border-radius: 16px;
   padding: 2.25rem 1.75rem 2rem;
@@ -59,9 +68,9 @@
   font-size: 0.78rem;
   font-weight: 700;
   letter-spacing: 0.02em;
-  color: var(--mg-green-text);
-  border: 1px solid var(--mg-green-border);
-  background: var(--mg-green-soft);
+  color: var(--mg-brand-text);
+  border: 1px solid var(--mg-brand-border);
+  background: var(--mg-brand-soft);
   border-radius: 99px;
   padding: 4px 12px;
   margin-bottom: 14px;
@@ -71,7 +80,7 @@
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: var(--mg-green);
+  background: var(--mg-brand);
   animation: mg-pulse 1.6s ease-in-out infinite;
 }
 
@@ -144,7 +153,7 @@
 .mg-hero-sub {
   font-size: 1.05rem;
   font-weight: 600;
-  color: var(--mg-green-text);
+  color: var(--mg-brand-text);
   margin: 0 0 18px;
 }
 
@@ -152,7 +161,7 @@
   display: block;
   font-size: 1.15rem;
   font-weight: 700;
-  color: var(--mg-green-text);
+  color: var(--mg-brand-text);
   margin-bottom: 4px;
 }
 
@@ -179,7 +188,7 @@
   color: var(--mg-text);
   padding: 7px 14px;
   border-radius: 8px;
-  border: 1px solid var(--mg-card-border);
+  border: 1px solid var(--mg-inset-border);
   background: var(--mg-card-bg);
 }
 
@@ -244,12 +253,12 @@
 
 .mg-btn-ghost {
   color: var(--mg-text) !important;
-  border: 1px solid var(--mg-card-border);
+  border: 1px solid var(--mg-inset-border);
   background: var(--mg-card-bg);
 }
 
 .mg-btn-ghost:hover {
-  border-color: var(--mg-green-border);
+  border-color: var(--mg-brand-border);
   transform: translateY(-2px);
 }
 
@@ -270,9 +279,9 @@
   font-size: 0.8rem;
   font-weight: 600;
   text-decoration: none;
-  color: var(--mg-green-text) !important;
-  border: 1px solid var(--mg-green-border);
-  background: var(--mg-green-soft);
+  color: var(--mg-brand-text) !important;
+  border: 1px solid var(--mg-brand-border);
+  background: var(--mg-brand-soft);
   transition: background 0.18s ease, transform 0.18s ease;
 }
 
@@ -331,13 +340,13 @@
 .mg-plan:hover {
   transform: translateY(-5px);
   box-shadow: var(--mg-shadow-hover);
-  border-color: var(--mg-green-border);
+  border-color: var(--mg-brand-border);
 }
 
 .mg-plan-featured {
-  border: 2px solid var(--mg-green);
+  border: 2px solid var(--mg-brand);
   background:
-    radial-gradient(ellipse 90% 70% at 50% 0%, var(--mg-green-soft), transparent),
+    radial-gradient(ellipse 90% 70% at 50% 0%, var(--mg-brand-soft), transparent),
     var(--mg-card-bg);
 }
 
@@ -501,10 +510,10 @@
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  border: 1px solid var(--mg-green-border);
-  border-left: 5px solid var(--mg-green);
+  border: 1px solid var(--mg-brand-border);
+  border-left: 5px solid var(--mg-brand);
   background:
-    linear-gradient(90deg, var(--mg-green-soft), transparent 65%),
+    linear-gradient(90deg, var(--mg-brand-soft), transparent 65%),
     var(--mg-card-bg);
   border-radius: 12px;
   padding: 1.1rem 1.4rem;
@@ -543,6 +552,19 @@
   mask-image: linear-gradient(to top, #000 20%, transparent);
 }
 
+.mg-wave span {
+  flex: 1 1 0;
+  max-width: 10px;
+  height: 40%;
+  border-radius: 3px 3px 0 0;
+  background: var(--mg-gradient);
+}
+
+.mg-wave span:nth-child(3n) { height: 85%; }
+.mg-wave span:nth-child(4n + 1) { height: 60%; }
+.mg-wave span:nth-child(5n + 2) { height: 100%; }
+.mg-wave span:nth-child(7n + 3) { height: 25%; }
+
 
 .mg-hero-badges .mg-live {
   margin-bottom: 0;
@@ -568,7 +590,7 @@
   color: var(--mg-on-accent);
   padding: 5px 12px;
   border-radius: 99px;
-  background: linear-gradient(90deg, var(--mg-accent), var(--mg-teal));
+  background: var(--mg-gradient-fill);
   box-shadow: var(--mg-badge-shadow);
 }
 
@@ -578,15 +600,15 @@
   gap: 6px;
   font-size: 0.75rem;
   font-weight: 700;
-  color: var(--mg-green-text);
+  color: var(--mg-brand-text);
   padding: 4px 12px;
   border-radius: 99px;
-  border: 1px solid var(--mg-green-border);
-  background: var(--mg-green-soft);
+  border: 1px solid var(--mg-brand-border);
+  background: var(--mg-brand-soft);
 }
 
 .mg-gradient-text {
-  background: linear-gradient(90deg, var(--mg-green-text), var(--mg-teal) 55%, var(--mg-sky));
+  background: var(--mg-gradient);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -598,9 +620,9 @@
   padding: 18px 20px;
   text-align: left;
   border-radius: 14px;
-  border: 1px solid var(--mg-green-border);
+  border: 1px solid var(--mg-brand-border);
   background:
-    linear-gradient(135deg, var(--mg-green-soft), transparent 70%),
+    linear-gradient(135deg, var(--mg-brand-soft), transparent 70%),
     var(--mg-card-bg);
   box-shadow: var(--mg-shadow);
 }
@@ -619,7 +641,7 @@
   width: 40px;
   height: 40px;
   border-radius: 10px;
-  background: linear-gradient(135deg, #16a34a, #0d9488);
+  background: var(--mg-gradient-fill);
 }
 
 .mg-free-title {
@@ -649,7 +671,7 @@
   text-align: center;
   padding: 10px 6px;
   border-radius: 10px;
-  border: 1px solid var(--mg-card-border);
+  border: 1px solid var(--mg-inset-border);
   background: var(--mg-card-bg);
 }
 
@@ -657,7 +679,7 @@
   font-size: 1.45rem;
   font-weight: 800;
   line-height: 1.2;
-  background: linear-gradient(90deg, var(--mg-green-text), var(--mg-teal));
+  background: var(--mg-gradient);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -674,9 +696,9 @@
   margin: 0 0 1.5rem;
   padding: 1.5rem 1.5rem 1.75rem;
   border-radius: 16px;
-  border: 1px solid var(--mg-green-border);
+  border: 1px solid var(--mg-brand-border);
   background:
-    radial-gradient(ellipse 70% 60% at 0% 0%, var(--mg-green-soft), transparent),
+    radial-gradient(ellipse 70% 60% at 0% 0%, var(--mg-brand-soft), transparent),
     var(--mg-card-bg);
 }
 
@@ -709,16 +731,16 @@
   margin-top: 16px;
   padding: 10px 16px;
   border-radius: 8px;
-  border: 1px solid var(--mg-green-border);
+  border: 1px solid var(--mg-brand-border);
   border-left: 4px solid var(--mg-accent);
-  background: var(--mg-green-soft);
+  background: var(--mg-brand-soft);
   font-size: 0.92rem;
   font-weight: 600;
   color: var(--mg-text);
 }
 
 .mg-highlight-box strong {
-  color: var(--mg-green-text);
+  color: var(--mg-brand-text);
   font-weight: 800;
 }
 
@@ -746,9 +768,9 @@
   margin: 16px 0 0;
   padding: 12px 16px;
   border-radius: 12px;
-  border: 1px solid var(--mg-green-border);
+  border: 1px solid var(--mg-brand-border);
   background:
-    linear-gradient(135deg, var(--mg-green-soft), transparent 70%),
+    linear-gradient(135deg, var(--mg-brand-soft), transparent 70%),
     var(--mg-card-bg);
 }
 
@@ -768,7 +790,7 @@
   font-size: 0.9rem;
   font-weight: 700;
   white-space: nowrap;
-  color: var(--mg-green-text);
+  color: var(--mg-brand-text);
   text-decoration: none;
 }
 
@@ -791,7 +813,7 @@
 
 .mg-free-note a,
 .mg-free-note a:visited {
-  color: var(--mg-green-text);
+  color: var(--mg-brand-text);
   font-weight: 600;
 }
 
@@ -802,6 +824,143 @@
   font-size: 0.85em;
 }
 
+/* ---------- Top voices (Text To Speech) ---------- */
+
+.mg-voices {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 10px;
+  margin: 1rem 0;
+}
+
+.mg-voice {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid var(--mg-card-border);
+  background: var(--mg-card-bg);
+  transition: border-color 0.18s ease, background 0.18s ease;
+}
+
+.mg-voice:hover {
+  border-color: var(--mg-brand-border);
+}
+
+.mg-voice-active,
+.mg-voice-active:hover {
+  border-color: var(--mg-brand);
+  background:
+    linear-gradient(var(--mg-brand-soft), var(--mg-brand-soft)),
+    var(--mg-card-bg);
+}
+
+.mg-voice-play {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+  background: var(--mg-accent);
+  color: var(--mg-on-accent);
+}
+
+.mg-voice-pick {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 2px 0;
+  border: none;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+}
+
+.mg-voice-name {
+  font-size: 0.86rem;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--mg-text);
+}
+
+.mg-voice-tag {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--mg-text-muted);
+}
+
+.mg-voice-active .mg-voice-tag {
+  color: var(--mg-brand-text);
+}
+
+.mg-code {
+  margin: 0 0 1.25rem;
+  border-radius: 12px;
+  border: 1px solid var(--mg-card-border);
+  background: var(--mg-card-bg);
+  overflow: hidden;
+}
+
+.mg-code-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--mg-card-border);
+}
+
+.mg-toggle.mg-code-toggle {
+  margin: 0;
+  box-shadow: none;
+  border-color: var(--mg-inset-border);
+}
+
+.mg-code-toggle .mg-toggle-btn {
+  padding: 5px 14px;
+  font-size: 0.78rem;
+}
+
+.mg-btn.mg-code-copy {
+  padding: 6px 16px;
+  font-size: 0.78rem;
+  cursor: pointer;
+}
+
+.mg-code pre.mg-code-body {
+  margin: 0;
+  padding: 14px 16px;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  overflow-x: auto;
+  font-size: 0.8rem;
+  line-height: 1.65;
+  color: var(--mg-text);
+}
+
+.mg-code pre.mg-code-body code {
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: inherit;
+  font-size: inherit;
+  white-space: pre;
+}
+
+.mg-voice-play:focus-visible,
+.mg-voice-pick:focus-visible {
+  outline: 2px solid var(--mg-brand-text);
+  outline-offset: 2px;
+}
+
 /* ---------- Accessibility ---------- */
 
 .mg-btn:focus-visible,
@@ -810,7 +969,7 @@
 .mg-ratelock:focus-visible,
 .mg-mini-banner-link:focus-visible,
 .mg-toggle-btn:focus-visible {
-  outline: 2px solid var(--mg-green-text);
+  outline: 2px solid var(--mg-brand-text);
   outline-offset: 2px;
 }
 
