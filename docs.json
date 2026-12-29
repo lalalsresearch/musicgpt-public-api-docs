@@ -3,14 +3,14 @@
   "theme": "mint",
   "name": "MusicGPT API Documentation",
   "colors": {
-    "primary": "#C51A73",
-    "light": "#FF2C9B",
-    "dark": "#C51A73"
+    "primary": "#0A0C0D",
+    "light": "#E4E6E8",
+    "dark": "#0A0C0D"
   },
   "background": {
     "color": {
       "light": "#FFFFFF",
-      "dark": "#0A0C0D"
+      "dark": "#16191C"
     }
   },
  
