@@ -3,9 +3,15 @@
   "theme": "mint",
   "name": "MusicGPT API Documentation",
   "colors": {
-    "primary": "#16A34A",
-    "light": "#07C983",
-    "dark": "#15803D"
+    "primary": "#0A0C0D",
+    "light": "#E4E6E8",
+    "dark": "#0A0C0D"
+  },
+  "background": {
+    "color": {
+      "light": "#FFFFFF",
+      "dark": "#16191C"
+    }
   },
  
   "favicon": "logo/MusicGPT Icon.svg",
@@ -38,6 +44,7 @@
           {
           "group": "Resources",
             "pages": [
+              "api-documentation/index/mcp",
               "api-documentation/index/sdk"
             ]
           },
